@@ -1,0 +1,28 @@
+# Configuración local de Android Studio y Gradle
+local.properties
+.idea/
+*.iml
+.gradle/
+.kotlin/
+
+# Compilaciones, APK y capturas locales
+build/
+.externalNativeBuild/
+.cxx/
+/captures/
+*.apk
+*.apks
+*.aab
+*.idsig
+*.hprof
+
+# Claves de firma y configuración privada
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

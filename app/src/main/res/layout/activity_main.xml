@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/screen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/screen_title"
+            android:textColor="@color/text_primary"
+            android:textSize="32sp"
+            android:textStyle="bold" />
+
+        <LinearLayout style="@style/SensorPanel">
+
+            <TextView style="@style/SensorTitle" android:text="@string/motion_title" />
+
+            <TextView
+                android:id="@+id/motion_status"
+                style="@style/SensorStatus"
+                android:text="@string/waiting" />
+
+            <TextView style="@style/SensorDetail" android:text="@string/chart_title" />
+
+            <com.example.sensores.AccelerationChart
+                android:id="@+id/acceleration_chart"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:layout_marginTop="8dp"
+                android:contentDescription="@string/chart_description"
+                android:importantForAccessibility="yes" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+                <TextView style="@style/ChartLegend" android:text="@string/axis_x" android:textColor="@color/axis_x" />
+                <TextView style="@style/ChartLegend" android:text="@string/axis_y" android:textColor="@color/axis_y" />
+                <TextView style="@style/ChartLegend" android:text="@string/axis_z" android:textColor="@color/axis_z" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/readings_label"
+            android:textColor="@color/text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/panel_background"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="6dp">
+
+            <LinearLayout style="@style/AxisRow">
+                <TextView
+                    style="@style/AxisLabel"
+                    android:labelFor="@+id/value_x"
+                    android:text="@string/axis_x"
+                    android:textColor="@color/axis_x" />
+                <TextView android:id="@id/value_x" style="@style/AxisValue" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/AxisRow">
+                <TextView
+                    style="@style/AxisLabel"
+                    android:labelFor="@+id/value_y"
+                    android:text="@string/axis_y"
+                    android:textColor="@color/axis_y" />
+                <TextView android:id="@id/value_y" style="@style/AxisValue" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/AxisRow">
+                <TextView
+                    style="@style/AxisLabel"
+                    android:labelFor="@+id/value_z"
+                    android:text="@string/axis_z"
+                    android:textColor="@color/axis_z" />
+                <TextView android:id="@id/value_z" style="@style/AxisValue" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/gravity_note"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+        <LinearLayout style="@style/SensorPanel">
+            <TextView style="@style/SensorTitle" android:text="@string/proximity_title" />
+            <TextView style="@style/SensorDetail" android:text="@string/proximity_hint" />
+            <TextView android:id="@+id/proximity_status" style="@style/SensorStatus" android:text="@string/waiting" />
+            <TextView android:id="@+id/proximity_distance" style="@style/SensorDetail" android:text="@string/empty_reading" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/SensorPanel">
+            <TextView style="@style/SensorTitle" android:text="@string/level_title" />
+            <TextView style="@style/SensorDetail" android:text="@string/level_hint" />
+            <com.example.sensores.BubbleLevelView
+                android:id="@+id/bubble_level"
+                android:layout_width="match_parent"
+                android:layout_height="144dp"
+                android:layout_marginTop="10dp"
+                android:contentDescription="@string/bubble_description"
+                android:importantForAccessibility="yes" />
+            <TextView android:id="@+id/level_status" style="@style/SensorStatus" android:text="@string/waiting" />
+            <TextView android:id="@+id/level_angles" style="@style/SensorDetail" android:text="@string/empty_reading" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
